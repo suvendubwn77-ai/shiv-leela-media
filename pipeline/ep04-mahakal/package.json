@@ -1,0 +1,17 @@
+{
+  "name": "ep3",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource/josefin-sans": "^6.0.0",
+    "@fontsource/yatra-one": "^6.0.0",
+    "gsap": "^3.12.5"
+  }
+}

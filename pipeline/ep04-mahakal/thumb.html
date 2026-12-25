@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Yatra;src:url(node_modules/@fontsource/yatra-one/files/yatra-one-latin-400-normal.woff2)}
+@font-face{font-family:Jos;font-weight:700;src:url(node_modules/@fontsource/josefin-sans/files/josefin-sans-latin-700-normal.woff2)}
+body{margin:0}#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#9b1b1b}
+svg{position:absolute;inset:0}
+.frame{position:absolute;inset:40px;border:6px dotted #f2b33d}.frame2{position:absolute;inset:22px;border:3px solid #c9932e}
+.ep{position:absolute;top:150px;width:100%;text-align:center;font-family:Jos;font-weight:700;letter-spacing:14px;font-size:48px;color:#f8ecd2}
+.ti{position:absolute;top:1180px;width:100%;text-align:center;font-family:Yatra;font-size:200px;color:#f2b33d;text-shadow:0 8px 0 #5a0e0c,0 0 50px rgba(242,179,61,.6)}
+.pill{position:absolute;top:1470px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#f8ecd2;border:6px solid #a3191c;border-radius:80px;padding:26px 54px 18px;font-family:Jos;font-weight:700;font-size:62px;color:#a3191c;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+.wm{position:absolute;top:1700px;width:100%;text-align:center;font-family:Jos;font-weight:700;letter-spacing:10px;font-size:34px;color:#f8ecd2}
+</style></head><body><div id="t"><svg id="s" viewBox="0 0 1080 1920"></svg><div class="frame2"></div><div class="frame"></div>
+<div class="ep">EPISODE 4</div><div class="ti">Mahakal</div><div class="pill">Dharti phati, Shiv nikle!</div><div class="wm">— 🔱 SHIV LEELA 🔱 —</div></div>
+<script src="art.js"></script><script>let S = `<defs>${glow("gFire","#ff8a2a")}${glow("gRed","#ff3b2f")}</defs>` + sky("k","#0a0406","#6a1010") + stars(5,50,80,700);
+S += `<g transform="translate(540,1000)">${Array.from({length:24},(_,i)=>`<path d="M0,0 L${Math.cos(i*Math.PI/12)*1300},${Math.sin(i*Math.PI/12)*1300}" stroke="#ffd27a" stroke-width="${i%2?8:20}" opacity="0.2"/>`).join("")}</g>`;
+S += `<circle cx="540" cy="1000" r="650" fill="url(#gFire)"/>`;
+S += `<g transform="translate(540,1200)">${shiva({ s: 1.95, fierce: 1 })}</g>`;
+S += `<path d="M0,1150 L470,1150 L430,1230 L480,1320 L400,1920 L0,1920Z" fill="#2a120c" stroke="#120806" stroke-width="6"/><path d="M1080,1150 L610,1150 L650,1230 L600,1320 L680,1920 L1080,1920Z" fill="#2a120c" stroke="#120806" stroke-width="6"/>`;
+
+document.getElementById("s").innerHTML = S;
+</script></body></html>
