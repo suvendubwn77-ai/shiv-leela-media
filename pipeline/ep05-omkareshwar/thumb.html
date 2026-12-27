@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Yatra;src:url(node_modules/@fontsource/yatra-one/files/yatra-one-latin-400-normal.woff2)}
+@font-face{font-family:Jos;font-weight:700;src:url(node_modules/@fontsource/josefin-sans/files/josefin-sans-latin-700-normal.woff2)}
+body{margin:0}#t{position:relative;width:1080px;height:1920px;overflow:hidden;background:#9b1b1b}
+svg{position:absolute;inset:0}
+.frame{position:absolute;inset:40px;border:6px dotted #f2b33d}.frame2{position:absolute;inset:22px;border:3px solid #c9932e}
+.ep{position:absolute;top:150px;width:100%;text-align:center;font-family:Jos;font-weight:700;letter-spacing:14px;font-size:48px;color:#f8ecd2}
+.ti{position:absolute;top:1180px;width:100%;text-align:center;font-family:Yatra;font-size:128px;color:#f2b33d;text-shadow:0 8px 0 #5a0e0c,0 0 50px rgba(242,179,61,.6)}
+.pill{position:absolute;top:1470px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#f8ecd2;border:6px solid #a3191c;border-radius:80px;padding:26px 54px 18px;font-family:Jos;font-weight:700;font-size:62px;color:#a3191c;box-shadow:0 10px 0 rgba(0,0,0,.3)}
+.wm{position:absolute;top:1700px;width:100%;text-align:center;font-family:Jos;font-weight:700;letter-spacing:10px;font-size:34px;color:#f8ecd2}
+</style></head><body><div id="t"><svg id="s" viewBox="0 0 1080 1920"></svg><div class="frame2"></div><div class="frame"></div>
+<div class="ep">EPISODE 5</div><div class="ti">Omkareshwar</div><div class="pill">Narmada mein ॐ ka dweep!</div><div class="wm">— 🔱 SHIV LEELA 🔱 —</div></div>
+<script src="art.js"></script><script>
+let S = `<defs>${glow("gT","#ffd27a")}</defs>` + sky("k","#1a2a5a","#f0904a") + stars(5,40,80,600);
+S += `<g transform="translate(540,760)">${Array.from({length:24},(_,i)=>`<path d="M0,0 L${Math.cos(i*Math.PI/12)*1300},${Math.sin(i*Math.PI/12)*1300}" stroke="#ffe9a8" stroke-width="${i%2?8:20}" opacity="0.18"/>`).join("")}</g>`;
+S += `<circle cx="540" cy="760" r="520" fill="url(#gT)"/>`;
+S += waves(1000,"#2c5a8c") + `<g transform="translate(540,1080) scale(1.7)"><path d="M-300,40 Q-320,-60 -200,-80 Q-60,-120 0,-60 Q80,-150 220,-90 Q330,-40 280,40 Q100,90 -300,40Z" fill="#4f8a3a" stroke="#2a1810" stroke-width="5"/></g>` + `<g transform="translate(540,1000)">${omkTemple(0.9)}</g>`;
+S += `<text x="540" y="560" text-anchor="middle" font-family="serif" font-size="380" fill="${GOLD}" stroke="${INK}" stroke-width="8">ॐ</text>`;
+S += `<path d="M0,1150 Q540,1110 1080,1150 L1080,1920 L0,1920Z" fill="#24467a"/>`;
+;
+
+document.getElementById("s").innerHTML = S;
+</script></body></html>

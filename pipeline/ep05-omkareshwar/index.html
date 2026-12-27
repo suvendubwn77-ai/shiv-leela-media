@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Yatra;src:url(node_modules/@fontsource/yatra-one/files/yatra-one-latin-400-normal.woff2)}
+@font-face{font-family:Jos;font-weight:400;src:url(node_modules/@fontsource/josefin-sans/files/josefin-sans-latin-400-normal.woff2)}
+@font-face{font-family:Jos;font-weight:700;src:url(node_modules/@fontsource/josefin-sans/files/josefin-sans-latin-700-normal.woff2)}
+html,body{margin:0;background:#000}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#9b1b1b}
+#view{position:absolute;left:40px;top:40px;width:1000px;height:1840px;overflow:hidden}
+#view svg{position:absolute;left:-40px;top:-40px;width:1080px;height:1920px}
+.frame{position:absolute;inset:40px;border:5px dotted #f2b33d;pointer-events:none;box-sizing:border-box}
+.frame2{position:absolute;inset:22px;border:3px solid #c9932e;pointer-events:none}
+.title{position:absolute;left:0;right:0;text-align:center;font-family:Yatra;color:#f2b33d;text-shadow:0 4px 0 #6b1210,0 0 30px rgba(242,179,61,.45);opacity:0}
+.sub{position:absolute;left:0;right:0;text-align:center;font-family:Jos;color:#f8ecd2;font-size:46px;opacity:0;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+#wm{position:absolute;left:0;right:0;top:1490px;text-align:center;font-family:Jos;font-size:26px;letter-spacing:8px;color:rgba(248,236,210,.75)}
+#cap{position:absolute;left:72px;right:72px;top:1545px;height:250px;background:#f8ecd2;border:6px solid #a3191c;border-radius:14px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:20px 40px;text-align:center;font-family:Jos;font-size:58px;line-height:1.25;color:#2a1810;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+#cap::after{content:"";position:absolute;inset:10px;border:3px dotted #c9932e;border-radius:8px}
+#cap div{position:relative;z-index:1}#cap span{display:inline-block;margin:0 .02em}
+#cap .fut{color:#e2a7a0}
+#cap .em{color:#a3191c;font-weight:700}
+#cap .now{color:#a3191c}
+#t2{color:#fff6e0;text-shadow:0 5px 0 #7a1a12,0 0 18px rgba(90,10,10,.6)}#t2s{color:#3a0c08;text-shadow:none;font-weight:700}#bub{position:absolute;left:300px;top:280px;width:640px;padding:26px 30px;background:#fff6e0;border:6px solid #2a1810;border-radius:40px;font-family:Yatra;font-size:66px;color:#a3191c;text-align:center;opacity:0}#bub::after{content:"";position:absolute;left:90px;bottom:-46px;border:24px solid transparent;border-top:30px solid #2a1810}
+</style></head>
+<body>
+<div id="stage">
+  <div id="view"><svg id="svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="frame2"></div><div class="frame"></div>
+  <div id="titles"></div>
+  <div id="wm">— 🔱 SHIV LEELA 🔱 —</div>
+  <div id="cap"></div>
+  <div id="bub">"Mere paas sab kuchh hai!"</div>
+</div>
+<script src="node_modules/gsap/dist/gsap.min.js"></script>
+<script src="art.js"></script>
+<script src="words.js"></script>
+<script>
+const svg = document.getElementById("svg");
+const defs = glow("gMoon", "#fff3c4") + glow("gTemple", "#ffd27a") + glow("gShiva", "#bfe3ff") + glow("gRed", "#ff3b2f") + glow("gStar", "#ffd6f0") + glow("gFire", "#ff8a2a") + glow("gAsh", "#d8d2c8");
+let S = `<defs>${defs}</defs>`;
+
+// ---------- S1 hook: Om island in Narmada ----------
+S += g("s1", sky("k1", "#1a2a5a", "#e08a4a") + stars(7, 30, 60, 500) +
+  `<circle cx="540" cy="1100" r="520" fill="url(#gTemple)" opacity="0.6"/>` + waves(1180, "#2c5a8c") +
+  `<g id="s1i" transform="translate(540,1250)">${omIsland(1.3)}</g>` +
+  `<path d="M0,1400 Q540,1360 1080,1400 L1080,1920 L0,1920Z" fill="#2c4e8c" ${st}/>` + waves(1420, "#24467a") +
+  `<text id="q1" x="860" y="560" font-family="Yatra" font-size="200" fill="${GOLD}" stroke="${INK}" stroke-width="6" opacity="0">?</text>`);
+
+// ---------- S2 Narad meets proud Vindhya ----------
+S += g("s2", sky("k2", "#5a8ac8", "#f0d8a0") +
+  `<g id="s2v" transform="translate(640,1440)">${mountainFace({ s: 1.25, mood: "smug", color: "#7a6a4a" })}</g>` +
+  `<rect x="0" y="1440" width="1080" height="480" fill="#6a8a3a"/>` +
+  `<g id="s2n" transform="translate(200,1560)">${narad({ s: 0.95 })}</g>`);
+
+// ---------- S3 Meru is higher ----------
+let devs = "";
+[-70, 0, 70].forEach((x, i) => devs += `<g transform="translate(${x},-640) scale(0.32)">${person({ skin: "#e0a070", cloth: "#fff2d0", top: ["#d8a020", "#3a7ac0", "#c05030"][i], crown: GOLD, halo: "#ffe9a0" })}</g>`);
+S += g("s3", sky("k3", "#3a6ab8", "#f8e0a8") + `<circle cx="760" cy="600" r="360" fill="url(#gTemple)"/>` +
+  `<g id="s3m" transform="translate(760,1440)">${mountainFace({ s: 1, w: 300, h: 700, color: "#d8a838", snow: 1, face: false })}${devs}</g>` +
+  `<g id="s3v" transform="translate(260,1440)">${mountainFace({ s: 0.75, mood: "", color: "#7a6a4a" })}</g>` +
+  `<rect x="0" y="1440" width="1080" height="480" fill="#6a8a3a"/>`);
+
+// ---------- S4 Vindhya burns with jealousy ----------
+let steam = "";
+for (let i = 0; i < 6; i++) steam += `<circle class="stm" cx="${470 + (i % 3) * 70}" cy="${640 - i * 30}" r="${30 + i * 6}" fill="#e8e2d8" opacity="0"/>`;
+S += g("s4", sky("k4", "#4a0a0a", "#d0502a") + `<circle cx="540" cy="1000" r="650" fill="url(#gRed)" opacity="0.6"/>` + steam +
+  `<g id="s4v" transform="translate(540,1460)">${mountainFace({ s: 1.4, mood: "angry", color: "#8a4a3a" })}</g>` +
+  `<rect x="0" y="1460" width="1080" height="460" fill="#3a1a12"/>`);
+
+// ---------- S5 tapasya by the Narmada ----------
+S += g("s5", sky("k5", "#f4a24a", "#d8504a") +
+  `<g id="s5sun" transform="translate(540,600)"><circle r="90" fill="#ffd27a" ${st} stroke-width="4"/></g>` +
+  `<g id="s5moon" transform="translate(540,600)" opacity="0"><circle r="80" fill="#fff3c4" ${st} stroke-width="4"/></g>` +
+  `<g opacity="0.9">${mountainFace({ s: 0.9, face: false, color: "#7a5a4a" })}</g>`.replace('<g opacity','<g transform="translate(540,1180)" opacity') +
+  waves(1180, "#2c5a8c") + `<path d="M0,1380 Q540,1340 1080,1380 L1080,1920 L0,1920Z" fill="#c8a060" ${st}/>` +
+  `<g id="s5p" transform="translate(700,1520)">${parthiv(1.6)}</g>` +
+  `<g id="s5y" transform="translate(370,1600)"><ellipse cx="0" cy="-10" rx="110" ry="28" fill="#5a4a2a" ${st}/>${person({ s: 0.95, skin: "#8a6a4a", cloth: "#5a4a2a", top: "#8a6a4a", crown: "#6a5a3a", armR: "M50,-280 Q60,-200 30,-160", armL: "M-50,-280 Q-60,-200 -30,-160" })}</g>` +
+  `<text id="s5c" x="540" y="380" text-anchor="middle" font-family="Yatra" font-size="80" fill="#fff6e0" stroke="#5a1a0a" stroke-width="3" opacity="0">6 mahine</text>`);
+
+// ---------- S6 Om Namah Shivaya ----------
+let om = "";
+for (let i = 0; i < 3; i++) om += `<circle class="ring" cx="540" cy="900" r="80" fill="none" stroke="${GOLD}" stroke-width="6" opacity="0"/>`;
+S += g("s6", sky("k6", "#1a1446", "#6a4a8a") + stars(21, 60, 60, 1000) +
+  `<circle cx="540" cy="900" r="560" fill="url(#gTemple)" opacity="0.6"/>` + om +
+  `<text id="omt" x="540" y="980" text-anchor="middle" font-size="260" font-family="serif" fill="${GOLD}" stroke="${INK}" stroke-width="5" opacity="0">ॐ</text>` +
+  `<text id="ons" x="540" y="1260" text-anchor="middle" font-family="Yatra" font-size="96" fill="#fff6e0" stroke="#3a1a40" stroke-width="3" opacity="0">Om Namah Shivaya</text>`);
+
+// ---------- S7 Mahadev appears, Vindhya asks ----------
+S += g("s7", sky("k7", "#0c1a3a", "#2a5a9a") + stars(33, 60, 60, 1000) +
+  `<circle id="s7g" cx="540" cy="900" r="900" fill="url(#gShiva)" opacity="0"/>` +
+  `<g id="s7rays" transform="translate(540,880)" opacity="0">${Array.from({ length: 18 }, (_, i) => `<path d="M0,0 L${Math.cos(i * Math.PI / 9) * 900},${Math.sin(i * Math.PI / 9) * 900}" stroke="#fff3c4" stroke-width="${i % 2 ? 6 : 14}" opacity="0.35"/>`).join("")}</g>` +
+  `<g id="s7s" transform="translate(600,1430)" opacity="0">${shiva({ s: 1.9 })}</g>` +
+  `<g id="s7y" transform="translate(230,1520)">${person({ s: 0.9, skin: "#8a6a4a", cloth: "#5a4a2a", top: "#8a6a4a", crown: "#6a5a3a", armR: "M50,-280 Q100,-300 130,-360", armL: "M-50,-280 Q-40,-330 -8,-340" })}</g>` +
+  `<rect x="0" y="1500" width="1080" height="420" fill="#1a2a4a"/>`);
+
+// ---------- S8 Vindhya grows, blocks the sun ----------
+S += g("s8", sky("k8", "#4a7ab8", "#f0c070") +
+  `<rect id="s8dark" x="0" y="0" width="1080" height="1920" fill="#0a0a20" opacity="0"/>` +
+  `<g id="s8sun" transform="translate(880,700)"><circle r="90" fill="#ffd27a" ${st} stroke-width="4"/></g>` +
+  `<g id="s8v" transform="translate(500,1480)">${mountainFace({ s: 1, mood: "smug", color: "#7a6a4a" })}</g>` +
+  `<rect x="0" y="1480" width="1080" height="440" fill="#4a6a2a"/>`);
+
+// ---------- S9 Agastya, the mountain bows ----------
+S += g("s9", sky("k9", "#5a8ac8", "#f8dca8") + `<circle cx="860" cy="420" r="80" fill="#ffd27a" ${st} stroke-width="4"/>` +
+  `<g id="s9v" transform="translate(380,1480)"><g id="s9vi">${mountainFace({ s: 1.15, mood: "", color: "#7a6a4a" })}</g></g>` +
+  `<rect x="0" y="1480" width="1080" height="440" fill="#6a8a3a"/>` +
+  `<g id="s9a" transform="translate(820,1620)">${sage({ s: 0.95, flip: 1 })}</g>`);
+
+// ---------- S10 Omkareshwar temple ----------
+S += g("s10", sky("k10", "#3a1a4a", "#e0703a") + stars(41, 25, 60, 500) +
+  `<circle cx="540" cy="1000" r="520" fill="url(#gTemple)" opacity="0.6"/>` + waves(1240, "#2c4e8c") +
+  `<g transform="translate(540,1300)"><path d="M-420,40 Q-440,-60 -260,-90 Q0,-130 260,-90 Q440,-60 420,40Z" fill="#4f8a3a" ${st}/></g>` +
+  `<g id="s10t" transform="translate(540,1240)">${omkTemple(1.25)}</g>` +
+  `<path d="M0,1400 Q540,1360 1080,1400 L1080,1920 L0,1920Z" fill="#2c4e8c" ${st}/>` + waves(1420, "#24467a"));
+
+// ---------- S11 teaser Mallikarjun ----------
+S += g("s11", sky("k11", "#1a0a2a", "#8a3a5a") + stars(55, 40, 60, 700) +
+  `<circle cx="540" cy="1000" r="520" fill="url(#gStar)" opacity="0.45"/>` +
+  `<g transform="translate(540,1480)">${mountainFace({ s: 1.2, face: false, color: "#4a5a3a" })}</g>` +
+  `<g id="s11t" transform="translate(540,880) scale(0.45)">${somnathTemple(1, "#ffd27a")}</g>` +
+  `<rect x="0" y="1480" width="1080" height="440" fill="#2a3a20"/>` +
+  `<g id="s11p" transform="translate(200,1600)">${person({ s: 0.9, female: 1, skin: "#e8b48a", cloth: "#c0303a", top: GOLD, hair: INK, veil: "#e05a3a", crown: GOLD })}</g>`);
+
+svg.innerHTML = S;
+["s1i","s2v","s2n","s3m","s3v","s4v","s5y","s5p","s7s","s7y","s8v","s8sun","s9v","s9a","s10t","s11p","s11t","s7rays","s5sun","s5moon"].map(id=>document.getElementById(id)).forEach(el=>{
+  const tr=el.getAttribute("transform"); el.removeAttribute("transform");
+  const o=document.createElementNS("http://www.w3.org/2000/svg","g"); if(tr) o.setAttribute("transform",tr);
+  el.parentNode.insertBefore(o,el); o.appendChild(el);
+});
+
+// ---------- titles (HTML) ----------
+const T = [
+  ["t1", "Omkareshwar", 190, 130, "Shiv Leela · Episode 5", 300],
+  ["t2", "Vindhya Parvat", 150, 130, "Aur Narad Muni", 250],
+  ["t3", "Meru Parvat", 150, 130, "Devtaon ka ghar", 250],
+  ["t7", "Mahadev!", 150, 160, "", 0],
+  ["t9", "Agastya Muni", 150, 130, "", 0],
+  ["t10", "Omkareshwar", 150, 124, "Narmada ke beech Jyotirling", 250],
+  ["t11", "Mallikarjun", 170, 140, "Agle episode mein", 110],
+];
+let th = "";
+T.forEach(([id, t, y, fs, sub, sy]) => {
+  th += `<div class="title" id="${id}" style="top:${y}px;font-size:${fs}px">${t}</div>`;
+  if (sub) th += `<div class="sub" id="${id}s" style="top:${y + fs * 1.22}px">${sub}</div>`;
+});
+th += `<div class="sub" id="t11b" style="top:420px;font-size:44px">Jab maa rooth'e bete se milne gayi</div>`;
+th += `<div class="title" id="t11c" style="top:430px;font-size:96px">Har Har Mahadev</div>`;
+document.getElementById("titles").innerHTML = th;
+document.getElementById("t11s").style.top = "100px";
+document.getElementById("t11b").textContent = "Jab maa roothe bete se milne gayi";
+
+// ---------- timeline ----------
+const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+const scenes = [["s1",0,7.1],["s2",7.1,15.1],["s3",15.1,21.2],["s4",21.2,26.6],["s5",26.6,33.4],["s6",33.4,39.1],["s7",39.1,48.4],["s8",48.4,55.2],["s9",55.2,65.9],["s10",65.9,72.3],["s11",72.3,82.0]];
+scenes.forEach(([id, a, b], i) => {
+  gsap.set("#" + id, { autoAlpha: 0, svgOrigin: "540 900" });
+  tl.to("#" + id, { autoAlpha: 1, duration: i ? 0.35 : 0.01, ease: "none" }, i ? a - 0.2 : 0);
+  tl.fromTo("#" + id, { scale: 1.0 }, { scale: 1.07, duration: b - a + 0.4, ease: "none" }, a - 0.2);
+  if (i < scenes.length - 1) tl.to("#" + id, { autoAlpha: 0, duration: 0.35, ease: "none" }, b);
+});
+function title(id, t0, t1, sub = true) {
+  tl.fromTo("#" + id, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.5 }, t0);
+  if (sub && document.getElementById(id + "s")) tl.fromTo("#" + id + "s", { opacity: 0 }, { opacity: 1, duration: 0.5 }, t0 + 0.3);
+  tl.to(["#" + id, "#" + id + "s"].filter(s => document.querySelector(s)), { opacity: 0, duration: 0.3 }, t1);
+}
+title("t1", 0.1, 6.8); title("t2", 7.3, 11.0); title("t3", 17.0, 21.0); title("t7", 40.9, 43.0); title("t9", 55.6, 58.0); title("t10", 69.2, 72.0);
+tl.fromTo("#t11s", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 72.4);
+tl.fromTo("#t11", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 74.0);
+tl.fromTo("#t11b", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 75.4);
+tl.to("#t11b", { opacity: 0, duration: 0.3 }, 79.3);
+tl.fromTo("#t11c", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 79.6);
+
+// S1
+tl.fromTo("#s1i", { y: 50, opacity: 0.4 }, { y: 0, opacity: 1, duration: 2 }, 0.2);
+tl.fromTo("#q1", { opacity: 0, scale: 0.3, svgOrigin: "900 500" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(3)" }, 6.0);
+// S2
+tl.fromTo("#s2n", { x: -200 }, { x: 0, duration: 1.4 }, 7.3);
+tl.fromTo("#bub", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 13.2);
+tl.to("#bub", { opacity: 0, duration: 0.3 }, 14.9);
+// S3
+tl.fromTo("#s3m", { y: 300 }, { y: 0, duration: 1.6 }, 16.9);
+tl.fromTo("#s3v", { scale: 1, svgOrigin: "0 0" }, { scale: 0.85, duration: 1.2 }, 18.4);
+// S4
+tl.to(".stm", { opacity: 0.8, duration: 0.3, stagger: 0.15 }, 22.4);
+tl.to(".stm", { y: -200, opacity: 0, duration: 1.5, stagger: 0.15 }, 23.0);
+tl.fromTo("#s4v", { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 15, ease: "none" }, 22.5);
+// S5
+tl.fromTo("#s5p", { opacity: 0, scale: 0.2, svgOrigin: "0 0" }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(2)" }, 29.4);
+tl.fromTo("#s5c", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 31.1);
+for (let k = 0; k < 3; k++) {
+  tl.to("#s5sun", { y: 500, opacity: 0, duration: 0.3 }, 31.2 + k * 0.7);
+  tl.fromTo("#s5moon", { y: -300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, immediateRender: false }, 31.3 + k * 0.7);
+  tl.to("#s5moon", { y: 500, opacity: 0, duration: 0.3 }, 31.6 + k * 0.7);
+  tl.fromTo("#s5sun", { y: -300, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, immediateRender: false }, 31.7 + k * 0.7);
+}
+// S6
+tl.fromTo("#omt", { opacity: 0, scale: 0.6, svgOrigin: "540 900" }, { opacity: 1, scale: 1, duration: 0.6 }, 37.1);
+tl.fromTo("#ons", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 37.3);
+document.querySelectorAll(".ring").forEach((r, i) => {
+  tl.fromTo(r, { attr: { r: 60 }, opacity: 0.9 }, { attr: { r: 460 }, opacity: 0, duration: 1.6, ease: "none" }, 37.2 + i * 0.5);
+});
+// S7
+tl.fromTo("#s7g", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 40.8);
+tl.fromTo("#s7rays", { opacity: 0, rotation: 0, svgOrigin: "0 0" }, { opacity: 1, rotation: 25, duration: 7, ease: "none" }, 40.9);
+tl.fromTo("#s7s", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.8 }, 41.0);
+// S8
+tl.fromTo("#s8v", { scale: 1, svgOrigin: "0 0" }, { scale: 2.6, duration: 4.5, ease: "power1.in" }, 50.4);
+tl.fromTo("#s8dark", { opacity: 0 }, { opacity: 0.7, duration: 2 }, 53.0);
+tl.to("#s8sun", { y: 300, duration: 2 }, 53.0);
+// S9
+tl.fromTo("#s9a", { x: 300 }, { x: 0, duration: 1.4 }, 55.3);
+tl.to("#s9vi", { rotation: -28, scaleY: 0.6, svgOrigin: "0 0", duration: 1.2 }, 57.6);
+tl.to("#s9a", { x: -900, duration: 3.6, ease: "power1.in" }, 61.5);
+// S10
+tl.fromTo("#s10t", { y: 40 }, { y: 0, duration: 1.2 }, 65.9);
+// S11
+tl.fromTo("#s11p", { x: 0, y: 0 }, { x: 200, y: -60, duration: 6, ease: "none" }, 75.4);
+
+// ---------- captions ----------
+const cap = document.getElementById("cap");
+let curChunk = -1;
+function caption(t) {
+  let ci = 0;
+  for (let i = 0; i < CHUNKS.length; i++) if (WORDS[CHUNKS[i][0]].s - 0.12 <= t) ci = i;
+  if (ci !== curChunk) {
+    cap.innerHTML = "<div>"+CHUNKS[ci].map(i => `<span id="w${i}">${WORDS[i].w}</span>`).join(" ")+"</div>";
+    curChunk = ci;
+  }
+  CHUNKS[ci].forEach(i => {
+    const w = WORDS[i], el = document.getElementById("w" + i);
+    el.className = (w.s - 0.05 > t ? "fut" : "") + (w.em ? " em" : "");
+  });
+}
+window.seek = (t) => { tl.time(t); caption(t); };
+window.DUR = 82.0;
+seek(0);
+</script>
+</body></html>

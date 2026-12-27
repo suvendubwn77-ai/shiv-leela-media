@@ -8,8 +8,8 @@ Metricool free plan: 20 published posts per month (each episode = 2 posts). Warn
 | 1 | Kaal Bhairav | Dec 2026 | published |
 | 2 | Kedarnath | Wed 23 Dec | published |
 | 3 | Somnath | Sat 26 Dec 01:08 (posted early) | published |
-| 4 | Mahakal (Ujjain) | Sat 26 Dec 18:00 | scheduled |
-| 5 | Omkareshwar | Mon 28 Dec 18:00 | todo (teased in Ep 4) |
+| 4 | Mahakal (Ujjain) | Sat 26 Dec 18:00 | published |
+| 5 | Omkareshwar | Mon 28 Dec 18:00 | scheduled |
 | 6 | Mallikarjun (Srisailam) | Wed 30 Dec 18:00 | todo |
 | 7 | Bhimashankar | Sat 2 Jan 18:00 | todo |
 | 8 | Kashi Vishwanath | Mon 4 Jan 18:00 | todo |
