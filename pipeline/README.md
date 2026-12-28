@@ -28,3 +28,10 @@ Every episode is made the same way. Higgsfield is never used. The only paid tool
      - Instagram REEL: showReelOnFeed true, isAiGenerated true, videoThumbnailUrl.
      - YouTube short: public, FILM_ANIMATION, madeForKids false, isAiGeneratedContent false, title, tags, videoThumbnailUrl.
    - Verify both with getScheduledPosts.
+
+## Visual style from EP6 (chosen by the user on 29 Dec)
+- Use the look in `pipeline/sample-3d-kashi/chosen-style.jpg`: sample 3 in `paint.html?v=3`.
+- Background: three.js 3D night scenes (Kashi ghats code in `sample-3d-kashi/paint.html`): instancing, PBR textures, water reflection, emissive lights + bloom, light beams, colour grade.
+- Shiva: the drawn "miniature" style from `sample-3d-kashi/paint/shiva_svg.js` (`shivaSVG("miniature")`): blue skin, bold dark outlines, gold sun-disc halo, gold glow outline, closed eyes with long lashes, cobra hood, tiger skin. Placed as a camera-facing card in the 3D scene, with breathing/float, halo glow, diya ring.
+- Other characters must be drawn in the same flat-bold-outline style so they match Shiva.
+- Not wanted: realistic 3D humans, primitive 3D dolls, the golden/sky/statue variants, Higgsfield.
