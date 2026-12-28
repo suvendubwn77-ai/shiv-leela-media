@@ -2,7 +2,7 @@
 
 - Video: https://raw.githubusercontent.com/suvendubwn77-ai/shiv-leela-media/main/videos/ep05-omkareshwar.mp4
 - Thumbnail: https://raw.githubusercontent.com/suvendubwn77-ai/shiv-leela-media/main/thumbnails/ep05-omkareshwar.jpg
-- Time: Monday 2026-12-28, 18:00 IST
+- Time: Tuesday 2026-12-29, 18:00 IST (Monday slot missed)
 - Platforms: Instagram Reel + YouTube Short (via Metricool)
 
 ## Instagram caption
