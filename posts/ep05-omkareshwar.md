@@ -27,3 +27,5 @@ Description: same as the caption, with "Subscribe to Shiv Leela" and hashtags #s
 Tags: omkareshwar, omkareshwar story, omkareshwar jyotirlinga, omkareshwar ki kahani, vindhya parvat, agastya muni, narmada, 12 jyotirlinga, mahadev, shiv katha, shiv leela, mahadev story in hindi
 
 Made for kids: no. Altered/synthetic content: no (cartoon).
+
+- Published: https://www.instagram.com/reel/DhiFRYFMfsq/ and https://www.youtube.com/shorts/Yks7l3koQJw
