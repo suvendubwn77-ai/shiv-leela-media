@@ -35,3 +35,9 @@ Every episode is made the same way. Higgsfield is never used. The only paid tool
 - Shiva: the drawn "miniature" style from `sample-3d-kashi/paint/shiva_svg.js` (`shivaSVG("miniature")`): blue skin, bold dark outlines, gold sun-disc halo, gold glow outline, closed eyes with long lashes, cobra hood, tiger skin. Placed as a camera-facing card in the 3D scene, with breathing/float, halo glow, diya ring.
 - Other characters must be drawn in the same flat-bold-outline style so they match Shiva.
 - Not wanted: realistic 3D humans, primitive 3D dolls, the golden/sky/statue variants, Higgsfield.
+
+## 3D-style episode build (from EP6, see `ep06-mallikarjun/`)
+- Characters: `chars_svg.js` (+ Shiva from `sample-3d-kashi/paint/shiva_svg.js`), rendered to `chars/*.png` with `topng.js`.
+- Scene: `index.html` (three.js). Shots are listed in `shots`; their start times come from `window.CUES` written by `mkwords.py <timings.json> ep6words.js`.
+- Serve the folder with `python3 -m http.server 8765` (needs `node_modules/three` + fonts), then `node render6.js` (~0.45 s/frame with SwiftShader) and `node thumb6.js`.
+- Encode the final mp4 at about 6 Mbit/s so it stays under GitHub's 100 MB file limit.

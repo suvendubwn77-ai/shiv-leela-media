@@ -10,7 +10,7 @@ Metricool free plan: 20 published posts per month (each episode = 2 posts). Warn
 | 3 | Somnath | Sat 26 Dec 01:08 (posted early) | published |
 | 4 | Mahakal (Ujjain) | Sat 26 Dec 18:00 | published |
 | 5 | Omkareshwar | Tue 29 Dec 18:00 (moved: Mon slot missed after a restart) | scheduled |
-| 6 | Mallikarjun (Srisailam) | Wed 30 Dec 18:00 | todo |
+| 6 | Mallikarjun (Srisailam) | Wed 30 Dec 18:00 (new 3D style) | scheduled |
 | 7 | Bhimashankar | Sat 2 Jan 18:00 | todo |
 | 8 | Kashi Vishwanath | Mon 4 Jan 18:00 | todo |
 | 9 | Trimbakeshwar | Wed 6 Jan 18:00 | todo |
