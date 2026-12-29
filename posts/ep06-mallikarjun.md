@@ -4,6 +4,7 @@
 - Thumbnail: https://raw.githubusercontent.com/suvendubwn77-ai/shiv-leela-media/main/thumbnails/ep06-mallikarjun.jpg
 - Time: Wednesday 2026-12-30, 18:00 IST
 - Platforms: Instagram Reel + YouTube Short (via Metricool)
+- Metricool ids: 491634035 (Instagram), 491634725 (YouTube)
 - Style: first episode in the new 3D-scene style (drawn characters inside a three.js night world)
 
 ## Instagram caption
